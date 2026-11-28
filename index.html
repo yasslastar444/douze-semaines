@@ -95,7 +95,7 @@ var WEEKS = [
   {t:"Le quiz : devine-moi", b:"<div id='w2'></div>"},
   {t:"Solo date : rendez-vous avec toi", b:"<div id='w3'></div>"},
   {t:"Capsule temporelle 2026 → 2027", b:"<div id='w4'></div>"},
-  {t:"Colis en cours de livraison", b:"<p>Destination à checker bientôt disponible</p>"},
+  {t:"Colis en cours de livraison", b:"<div id='w5'></div>"},
   {t:"Mon plus gros défaut", b:"<p>Autant te le dire tout de suite.</p><p class='todo'>À remplacer par ta version honnête.</p>"},
   {t:"Ma question pour toi", b:"<p>Tu as lu six semaines de moi. À ton tour.</p><p class='todo'>À remplacer par une question, et dis-lui où te répondre.</p>"},
   {t:"Ma journée parfaite", b:"<p class='todo'>À remplacer : heure par heure, ou en vrac.</p>"},
@@ -599,12 +599,45 @@ function buildCapsule(root) {
     .then(function (box) { if (box && box.data) renderSealed(box); else renderForm(); })
     .catch(function () { renderForm(); });
 }
+
+function buildWeek5(root) {
+  root.appendChild(el("p", "tt", "Colis en cours de livraison, destination à checker bientôt disponible."));
+  root.appendChild(el("p", "", "Cette semaine, on fait quelque chose de plus light. Je veux te remercier pour le temps que tu passes avec moi, alors j’ai prévu une petite surprise :)"));
+  root.appendChild(el("p", "", "Pas de longue lettre à faire, pas d’introspection : tu souffles."));
+
+  root.appendChild(el("h3", "sec", "Ce que tu as à faire"));
+  var p1 = el("p", "step");
+  p1.appendChild(el("b", "", "1. Compléter ton solo date de la semaine 3. "));
+  p1.appendChild(document.createTextNode("Il te reste des choses à faire sur cette page. Et refais-en un autre cette semaine !!"));
+  root.appendChild(p1);
+  var p2 = el("p", "step");
+  p2.appendChild(el("b", "", "2. Suivre ton colis. "));
+  p2.appendChild(document.createTextNode("Tu peux le suivre avec ce lien : "));
+  var a = el("a", "", "suivre mon colis");
+  a.href = "https://track.bpost.cloud/btr/web/#/search?lang=fr&itemCode2=9b2423bf23bcbb452e2cddace44627433ef7b7cb20f08998&postalCode=1150&utm_source=Parcel_RECEIVER_SORTED_NOTIFICATION&utm_medium=email&utm_campaign=Home_delivery&utm_content=TackTrace_button";
+  a.target = "_blank"; a.rel = "noopener";
+  p2.appendChild(a);
+  p2.appendChild(document.createTextNode(". Il devrait être livré lundi. Une seule règle : ne regarde pas l’adresse de l’endroit avant lundi."));
+  root.appendChild(p2);
+
+  root.appendChild(el("h3", "sec", "Et sinon"));
+  root.appendChild(el("p", "", "Tout ce que je veux savoir cette semaine, c’est comment tu vas, vraiment."));
+  var d = el("div", "q"), l = el("label", "", "Comment tu vas, vraiment ?"); l.htmlFor = "w5";
+  var f = el("textarea"); f.id = "w5"; f.rows = 4; f.placeholder = "Ta réponse";
+  FIELDS.w5 = {tx: f};
+  f.value = (STORE.w5 || {}).w || "";
+  f.addEventListener("input", function () { STORE.w5 = {w: f.value}; persist(); });
+  d.appendChild(l); d.appendChild(f); root.appendChild(d);
+  saveButton(root);
+}
 var w2 = document.getElementById("w2");
 if (w2) buildQuiz(w2);
 var w3 = document.getElementById("w3");
 if (w3) buildWeek3(w3);
 var w4 = document.getElementById("w4");
 if (w4) buildCapsule(w4);
+var w5 = document.getElementById("w5");
+if (w5) buildWeek5(w5);
 loadSaved();
 
 var st = document.getElementById("status");
