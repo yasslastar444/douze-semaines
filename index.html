@@ -60,8 +60,8 @@ input[type=radio]{width:auto;margin:0 .6rem 0 0;accent-color:var(--accent)}
 .opt.wrong{border-style:dashed;text-decoration:line-through;color:var(--mute)}
 button.copy:disabled{opacity:.45;cursor:not-allowed}
 .quiz-btn{margin-bottom:.4rem}
-:root[data-season="xmas"]{--accent:#9E1B32;--on-accent:#FFF8DC}
-:root[data-season="newyear"]{--accent:#1F2A5C;--on-accent:#FFF8DC}
+:root[data-season="xmas"]{--bg:#A3162A;--ink:#FFF4C2;--mute:#F3C9A8;--line:rgba(255,244,194,.3);--accent:#F2C14E;--on-accent:#7A1020;color-scheme:dark}
+:root[data-season="newyear"]{--bg:#14203F;--ink:#FFF4C2;--mute:#B9C3DE;--line:rgba(255,244,194,.22);--accent:#E8B84A;--on-accent:#14203F;color-scheme:dark}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:40}
 .cd{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--bg);border-bottom:1px solid var(--line);padding:.55rem 1.25rem .45rem}
 .cd-in{max-width:40rem;margin:0 auto}
@@ -72,7 +72,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .cd-plane{position:absolute;top:50%;width:1.5rem;height:1.5rem;color:var(--ink);transform:translate(-50%,-50%) rotate(90deg)}
 .cd-ends{display:flex;justify-content:space-between;font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;font-size:.75rem;color:var(--mute)}
 .season{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;font-weight:800;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 .6rem}
+.season.big{font-size:clamp(2.1rem,10vw,3.8rem);letter-spacing:-.01em;line-height:1;text-transform:none;margin:0 0 1rem}
 .garland{display:block;width:100%;height:44px;pointer-events:none}
+.gw{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-opacity:.6}
+.gc{fill:var(--ink);fill-opacity:.7}
+.bulb{stroke:var(--ink);stroke-opacity:.35;stroke-width:.8}
 .bulb{animation:tw 2.6s ease-in-out infinite}
 @keyframes tw{0%,100%{opacity:1}50%{opacity:.45}}
 .fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
@@ -838,19 +842,19 @@ if (!preview && now < START) {
   function drawGarland(s) {
     if (!garland) return;
     var W = document.documentElement.clientWidth || 360, n = Math.max(2, Math.ceil(W / 130)), sw = W / n, sag = 20;
-    var cols = s === "xmas" ? ["#C0243C", "#E0A526", "#2F6B4F"] : ["#D4A017", "#1F2A5C", "#FFF8DC"];
+    var cols = s === "xmas" ? ["#F2C14E", "#5FB87A", "#FFF4C2"] : ["#E8B84A", "#7FA8E8", "#FFF4C2"];
     garland.textContent = "";
     garland.setAttribute("viewBox", "0 0 " + W + " 44");
     var k = 0;
     for (var i = 0; i < n; i++) {
       var x0 = i * sw, x1 = x0 + sw, cx = x0 + sw / 2, y0 = 4, cy = y0 + 2 * sag;
-      garland.appendChild(svg("path", {d: "M" + x0 + " " + y0 + " Q" + cx + " " + cy + " " + x1 + " " + y0, fill: "none", stroke: "#4A2C17", "stroke-width": "1.5", "stroke-opacity": ".55"}));
+      garland.appendChild(svg("path", {d: "M" + x0 + " " + y0 + " Q" + cx + " " + cy + " " + x1 + " " + y0, "class": "gw"}));
       [0.2, 0.5, 0.8].forEach(function (t) {
         var x = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * cx + t * t * x1;
         var y = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * cy + t * t * y0;
         var c = cols[k % 3], delay = ((k * 0.7) % 2.6).toFixed(2);
-        garland.appendChild(svg("rect", {x: x - 2, y: y, width: 4, height: 4, fill: "#4A2C17", "fill-opacity": ".7"}));
-        var b = svg("ellipse", {cx: x, cy: y + 9, rx: 4.6, ry: 6, fill: c, stroke: "#4A2C17", "stroke-opacity": ".35", "stroke-width": ".8", "class": "bulb"});
+        garland.appendChild(svg("rect", {x: x - 2, y: y, width: 4, height: 4, "class": "gc"}));
+        var b = svg("ellipse", {cx: x, cy: y + 9, rx: 4.6, ry: 6, fill: c, "class": "bulb"});
         b.style.animationDelay = "-" + delay + "s";
         garland.appendChild(b); k++;
       });
@@ -863,7 +867,7 @@ if (!preview && now < START) {
   function mk(first) {
     var W = innerWidth, H = innerHeight;
     if (fxKind === "snow") return {x: Math.random() * W, y: first ? Math.random() * H : -10, r: 1 + Math.random() * 2.4, v: .35 + Math.random() * .8, ph: Math.random() * 6.28, a: 8 + Math.random() * 14};
-    var cols = ["#D4A017", "#1F2A5C", "#FFF8DC", "#9E1B32"];
+    var cols = ["#E8B84A", "#FFF4C2", "#C0243C", "#7FA8E8"];
     return {x: Math.random() * W, y: first ? Math.random() * H : -10, w: 5 + Math.random() * 4, h: 3 + Math.random() * 3, v: .7 + Math.random() * 1.4, ph: Math.random() * 6.28, rot: Math.random() * 6.28, vr: (Math.random() - .5) * .1, c: cols[Math.floor(Math.random() * cols.length)]};
   }
   function frame(ts) {
@@ -873,7 +877,7 @@ if (!preview && now < START) {
       p.y += p.v; p.ph += .01;
       var x = p.x + Math.sin(p.ph) * (p.a || 10);
       if (fxKind === "snow") {
-        ctx.shadowColor = "rgba(74,44,23,.35)"; ctx.shadowBlur = 3; ctx.fillStyle = "#fff";
+        ctx.shadowColor = "rgba(0,0,0,.25)"; ctx.shadowBlur = 3; ctx.fillStyle = "#fff";
         ctx.beginPath(); ctx.arc(x, p.y, p.r, 0, 6.283); ctx.fill();
       } else {
         p.rot += p.vr; ctx.shadowBlur = 0; ctx.fillStyle = p.c;
@@ -942,7 +946,11 @@ if (!preview && now < START) {
   document.addEventListener("visibilitychange", function () { if (!document.hidden) updateBar(); });
   if (s) {
     document.documentElement.setAttribute("data-season", s);
-    var lab = document.createElement("p"); lab.className = "season"; lab.textContent = label(t0, s);
+    var dd = t0.getDate(), big = (s === "xmas" && (dd === 24 || dd === 25)) || (s === "newyear" && dd === 1);
+    var lab = document.createElement("p"); lab.className = "season" + (big ? " big" : ""); lab.textContent = label(t0, s);
+    var tc = document.querySelector('meta[name="theme-color"]');
+    if (!tc) { tc = document.createElement("meta"); tc.name = "theme-color"; document.head.appendChild(tc); }
+    tc.content = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() || (s === "xmas" ? "#A3162A" : "#14203F");
     var h1 = document.querySelector("main h1"); if (h1) h1.parentNode.insertBefore(lab, h1);
     garland = document.createElementNS(NS, "svg"); garland.setAttribute("class", "garland"); garland.setAttribute("aria-hidden", "true");
     garland.setAttribute("preserveAspectRatio", "xMinYMin slice");
