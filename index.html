@@ -792,8 +792,8 @@ function buildWeek6(root) {
 }
 
 var W7 = [
-  {id: "r-WKTTuDXLk", t: "Partie 1", tag: "Chill", f: "Ce que j’ai préféré"},
-  {id: "ifp_UYvwVmc", t: "Partie 2", tag: "Chill", f: "Ce que j’ai préféré"},
+  {id: "r-WKTTuDXLk", t: "Partie 1", tag: "Chill"},
+  {id: "ifp_UYvwVmc", t: "Partie 2", tag: "Chill"},
   {id: "d8XnLKm4Eq0", t: "Partie 3", tag: "À regarder seul, au calme", solo: true, note: "Il y a un petit mot pour toi.", f: "Un mot en retour, si tu veux"}
 ];
 function buildWeek7(root) {
@@ -816,6 +816,7 @@ function buildWeek7(root) {
     var p = el("p"), a = el("a", "", "Ouvrir sur YouTube");
     a.href = "https://youtu.be/" + v.id; a.target = "_blank"; a.rel = "noopener";
     p.appendChild(a); root.appendChild(p);
+    if (!v.f) return;
     var d = el("div", "q"), l = el("label", "", v.f), key = "v" + (i + 1); l.htmlFor = key;
     var t = el("textarea"); t.id = key; t.rows = 3; t.placeholder = "Ta réponse";
     FIELDS[key] = {tx: t}; t.value = (STORE[key] || {}).w || "";
