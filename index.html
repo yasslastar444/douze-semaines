@@ -60,6 +60,9 @@ input[type=radio]{width:auto;margin:0 .6rem 0 0;accent-color:var(--accent)}
 .opt.wrong{border-style:dashed;text-decoration:line-through;color:var(--mute)}
 button.copy:disabled{opacity:.45;cursor:not-allowed}
 .quiz-btn{margin-bottom:.4rem}
+.vid{display:block;width:100%;max-width:34rem;aspect-ratio:16/9;border:0;border-radius:.5rem;background:var(--line);margin:.2rem 0 .5rem}
+.tag{display:inline-block;font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;font-weight:500;font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:.15rem .7rem;margin:0 0 .6rem}
+.tag.solo{background:var(--accent);color:var(--on-accent)}
 :root[data-season="xmas"]{--bg:#A3162A;--ink:#FFF4C2;--mute:#F3C9A8;--line:rgba(255,244,194,.3);--accent:#F2C14E;--on-accent:#7A1020;color-scheme:dark}
 :root[data-season="newyear"]{--bg:#14203F;--ink:#FFF4C2;--mute:#B9C3DE;--line:rgba(255,244,194,.22);--accent:#E8B84A;--on-accent:#14203F;color-scheme:dark}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:40}
@@ -128,7 +131,7 @@ var WEEKS = [
   {t:"Capsule temporelle 2026 → 2027", b:"<div id='w4'></div>"},
   {t:"Colis en cours de livraison", b:"<div id='w5'></div>"},
   {t:"Questions entre deux moments", b:"<div id='w6'></div>"},
-  {t:"Coucou j'ai du retard lol"},
+  {t:"1 week with me", b:"<div id='w7'></div>"},
   {t:"Ma journée parfaite", b:"<p class='todo'>À remplacer : heure par heure, ou en vrac.</p>"},
   {t:"Ce que le voyage m’apprend", b:"<p class='todo'>À remplacer : une photo, un lieu, une chose que tu n’avais pas prévue.</p>"},
   {t:"Un morceau en cours de route", b:"<p class='todo'>À remplacer par un extrait audio d’un titre en chantier.</p>"},
@@ -787,6 +790,40 @@ function buildWeek6(root) {
   window.W6REFRESH = function () { if (state.main === "r" || cur[state.cat] == null) { render(); } };
   render();
 }
+
+var W7 = [
+  {id: "r-WKTTuDXLk", t: "Partie 1", tag: "Chill", f: "Ce que j’ai préféré"},
+  {id: "ifp_UYvwVmc", t: "Partie 2", tag: "Chill", f: "Ce que j’ai préféré"},
+  {id: "d8XnLKm4Eq0", t: "Partie 3", tag: "À regarder seul, au calme", solo: true, note: "Il y a un petit mot pour toi.", f: "Un mot en retour, si tu veux"}
+];
+function buildWeek7(root) {
+  var note = el("div", "note");
+  note.appendChild(el("p", "", "Cette semaine, pas de questions, pas de todo : juste du temps ensemble, même à distance. J’ai filmé une semaine de ma vie à Tokyo."));
+  note.appendChild(el("p", "", "À la base, c’était un seul gros vlog. Je l’ai coupé en 3 vidéos pour que ce soit plus digeste, donc le montage est un peu bancal, mais je l’ai fait aussi vite que possible ^^"));
+  note.appendChild(el("p", "", "Les 2 premières sont en mode chill, tu peux les regarder quand tu veux, où tu veux. La 3e, regarde-la plutôt quand tu es posé et seul : il y a un petit mot pour toi."));
+  root.appendChild(note);
+  W7.forEach(function (v, i) {
+    root.appendChild(el("h3", "sec", v.t));
+    root.appendChild(el("span", "tag" + (v.solo ? " solo" : ""), v.tag));
+    if (v.note) root.appendChild(el("p", "", v.note));
+    var f = document.createElement("iframe");
+    f.className = "vid"; f.loading = "lazy";
+    f.src = "https://www.youtube-nocookie.com/embed/" + v.id + "?rel=0";
+    f.title = "1 week with me, " + v.t.toLowerCase();
+    f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    f.allowFullscreen = true;
+    root.appendChild(f);
+    var p = el("p"), a = el("a", "", "Ouvrir sur YouTube");
+    a.href = "https://youtu.be/" + v.id; a.target = "_blank"; a.rel = "noopener";
+    p.appendChild(a); root.appendChild(p);
+    var d = el("div", "q"), l = el("label", "", v.f), key = "v" + (i + 1); l.htmlFor = key;
+    var t = el("textarea"); t.id = key; t.rows = 3; t.placeholder = "Ta réponse";
+    FIELDS[key] = {tx: t}; t.value = (STORE[key] || {}).w || "";
+    t.addEventListener("input", function () { STORE[key] = {w: t.value}; persist(); });
+    d.appendChild(l); d.appendChild(t); root.appendChild(d);
+  });
+  saveButton(root);
+}
 var w2 = document.getElementById("w2");
 if (w2) buildQuiz(w2);
 var w3 = document.getElementById("w3");
@@ -797,6 +834,8 @@ var w5 = document.getElementById("w5");
 if (w5) buildWeek5(w5);
 var w6 = document.getElementById("w6");
 if (w6) buildWeek6(w6);
+var w7 = document.getElementById("w7");
+if (w7) buildWeek7(w7);
 loadSaved();
 
 var st = document.getElementById("status");
