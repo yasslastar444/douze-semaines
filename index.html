@@ -60,6 +60,9 @@ input[type=radio]{width:auto;margin:0 .6rem 0 0;accent-color:var(--accent)}
 .opt.wrong{border-style:dashed;text-decoration:line-through;color:var(--mute)}
 button.copy:disabled{opacity:.45;cursor:not-allowed}
 .quiz-btn{margin-bottom:.4rem}
+.w6sum{grid-column:2 / -1;display:block;font-weight:500;font-size:.8rem;line-height:1.45;color:var(--mute)}
+.w6sum span{display:block}
+.now .w6sum{color:inherit;opacity:.85}
 .vid{display:block;width:100%;max-width:34rem;aspect-ratio:16/9;border:0;border-radius:.5rem;background:var(--line);margin:.2rem 0 .5rem}
 .tag{display:inline-block;font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;font-weight:500;font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:.15rem .7rem;margin:0 0 .6rem}
 .tag.solo{background:var(--accent);color:var(--on-accent)}
@@ -694,6 +697,23 @@ function buildWeek6(root) {
 
   var state = {main: YASSIR ? "r" : "q", cat: 0, flash: "", editY: null}, cur = [];
   var host = el("div"); root.appendChild(host);
+  // Le résumé (visible même quand la semaine est repliée) : dernière réponse de chacun, sans l’heure
+  var sumEl = null, dets = root.closest ? root.closest("details") : null, sm = dets && dets.querySelector("summary");
+  if (sm) { sumEl = document.createElement("span"); sumEl.className = "w6sum"; sm.appendChild(sumEl); }
+  var DF = new Intl.DateTimeFormat("fr-BE", {day: "numeric", month: "short", year: "numeric"});
+  var DEFAULT_FRANCOIS = new Date(2026, 11, 16);   // 16 déc. 2026 quand une réponse existe mais n’a pas de date
+  function lastOf(re, fallback) {
+    var n = 0, last = 0;
+    Object.keys(STORE).forEach(function (k) { if (re.test(k) && ((STORE[k] || {}).w || "").trim()) { n++; if (STORE[k].d > last) last = STORE[k].d; } });
+    if (last) return DF.format(new Date(last));
+    return n ? (fallback ? DF.format(fallback) : "—") : "pas encore";
+  }
+  function updateInfo() {
+    if (!sumEl) return;
+    sumEl.textContent = "";
+    sumEl.appendChild(el("span", "", "Dernière réponse de François : " + lastOf(/^x\d+_\d+$/, DEFAULT_FRANCOIS)));
+    sumEl.appendChild(el("span", "", "Dernière réponse de Yass : " + lastOf(/^yx\d+_\d+$/, null)));
+  }
   function key(ci, qi) { return "x" + (ci + 1) + "_" + (qi + 1); }
   function answered(ci, qi) { return !!((STORE[key(ci, qi)] || {}).w || "").trim(); }
   function pick(ci, not) {
@@ -717,6 +737,7 @@ function buildWeek6(root) {
     return t;
   }
   function render() {
+    updateInfo();
     host.textContent = "";
     if (YASSIR) host.appendChild(el("p", "hm", "Mode Yassir : tu vois ses réponses et tu peux répondre sous chacune."));
     else host.appendChild(tabs(["Questions", "Réponses"], state.main === "q" ? 0 : 1, function (i) { state.main = i === 0 ? "q" : "r"; render(); }));
@@ -736,7 +757,7 @@ function buildWeek6(root) {
       ok.addEventListener("click", function () {
         var v = tx.value.trim();
         if (!v) { msg.textContent = "Écris quelque chose avant de valider."; return; }
-        STORE[key(ci, qi)] = {w: v}; persist();
+        STORE[key(ci, qi)] = {w: v, d: Date.now()}; persist();
         ok.disabled = true; msg.textContent = "Enregistrement…";
         send().then(function (sent) {
           state.flash = sent ? "Merci, ta réponse est enregistrée." : "Enregistrée sur ton appareil, mais l’envoi a échoué : il repartira à ta prochaine validation.";
@@ -772,7 +793,7 @@ function buildWeek6(root) {
             var yo = el("button", "copy", "Publier ma réponse"); yo.type = "button";
             yo.addEventListener("click", function () {
               var v = yt.value.trim(); if (!v) return;
-              STORE[yk] = {w: v}; persist(); yo.disabled = true;
+              STORE[yk] = {w: v, d: Date.now()}; persist(); yo.disabled = true;
               send().then(function (sent) { state.editY = null; state.flash = sent ? "Ta réponse est publiée." : "Enregistrée sur ton appareil, mais l’envoi a échoué : réessaie."; render(); });
             });
             d.appendChild(yt); d.appendChild(yo);
@@ -787,7 +808,7 @@ function buildWeek6(root) {
       if (!any) host.appendChild(el("p", "", "Pas encore de réponse dans cette catégorie."));
     }
   }
-  window.W6REFRESH = function () { if (state.main === "r" || cur[state.cat] == null) { render(); } };
+  window.W6REFRESH = function () { updateInfo(); if (state.main === "r" || cur[state.cat] == null) { render(); } };
   render();
 }
 
