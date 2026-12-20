@@ -60,6 +60,20 @@ input[type=radio]{width:auto;margin:0 .6rem 0 0;accent-color:var(--accent)}
 .opt.wrong{border-style:dashed;text-decoration:line-through;color:var(--mute)}
 button.copy:disabled{opacity:.45;cursor:not-allowed}
 .quiz-btn{margin-bottom:.4rem}
+.gcard{border-bottom:1px solid var(--line);padding:.4rem 0;max-width:34rem}
+.ghead{display:flex;justify-content:space-between;align-items:center;gap:.7rem;width:100%;background:none;border:0;color:var(--ink);font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;font-weight:800;font-size:1.1rem;padding:.6rem 0;cursor:pointer;text-align:left}
+.ghead:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gbadge{flex:none;font-weight:500;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:.1rem .65rem;color:var(--mute)}
+.gbadge.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.gpanel{border:1px solid var(--line);border-radius:.5rem;padding:.7rem .9rem;margin:.5rem 0}
+.gpanel h4{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;font-weight:800;font-size:.85rem;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin:0 0 .4rem}
+.gitem{margin:.5rem 0}
+.gitem b{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;font-weight:800}
+.gitem small{display:block;color:var(--mute);font-size:.95rem}
+.blur{filter:blur(7px);user-select:none;pointer-events:none}
+.gform fieldset{border:0;padding:0;margin:0 0 1rem}
+.gform legend{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;font-weight:800;margin:0 0 .3rem;padding:0}
+.gform label{display:block;font-size:.95rem;color:var(--mute);margin:.2rem 0 .2rem}
 .w6sum{grid-column:2 / -1;display:block;font-weight:500;font-size:.8rem;line-height:1.45;color:var(--mute)}
 .w6sum span{display:block}
 .now .w6sum{color:inherit;opacity:.85}
@@ -135,7 +149,7 @@ var WEEKS = [
   {t:"Colis en cours de livraison", b:"<div id='w5'></div>"},
   {t:"Questions entre deux moments", b:"<div id='w6'></div>"},
   {t:"1 week with me", b:"<div id='w7'></div>"},
-  {t:"Ma journée parfaite", b:"<p class='todo'>À remplacer : heure par heure, ou en vrac.</p>"},
+  {t:"Trois bonnes choses", b:"<div id='w8'></div>"},
   {t:"Ce que le voyage m’apprend", b:"<p class='todo'>À remplacer : une photo, un lieu, une chose que tu n’avais pas prévue.</p>"},
   {t:"Un morceau en cours de route", b:"<p class='todo'>À remplacer par un extrait audio d’un titre en chantier.</p>"},
   {t:"Ce que j’ai hâte de faire avec toi", b:"<p class='todo'>À remplacer par ta liste, même courte.</p>"},
@@ -846,6 +860,122 @@ function buildWeek7(root) {
   });
   saveButton(root);
 }
+
+function buildWeek8(root) {
+  var me = YASSIR ? "y" : "f", meName = YASSIR ? "Yass" : "François", otherName = YASSIR ? "François" : "Yass";
+  var tz = "Europe/Brussels"; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz; } catch (e) {}
+  var DAYF = new Intl.DateTimeFormat("fr-BE", {weekday: "long", day: "numeric", month: "long"});
+  function dayLabel(d, plus) { var p = d.split("-"); var x = new Date(+p[0], +p[1] - 1, +p[2] + (plus || 0), 12); var s = DAYF.format(x); return s.charAt(0).toUpperCase() + s.slice(1); }
+  function dayShort(d, plus) { return dayLabel(d, plus).split(" ").slice(1).join(" "); }
+
+  var note = el("div", "note");
+  [
+   "Cette semaine, on fait un exercice que j’ai découvert grâce à Martin Seligman, l’un des fondateurs de la psychologie positive : les « trois bonnes choses » (three good things). Chaque soir, tu notes 3 choses positives de ta journée, pourquoi elles sont arrivées, et ce que tu as fait pour qu’elles arrivent.",
+   "Au début, tu vas devoir réfléchir un peu. Mais au fil des jours, tu vas te retrouver à l’affût des petites choses positives du quotidien. Les études menées sur cet exercice, dont celle de Seligman en 2005, ont montré un effet sur l’humeur qui durait plusieurs mois.",
+   "J’ai eu cette idée pendant la semaine des vlogs : au début, je ne savais pas quoi filmer, mais à la fin, je provoquais même des activités à filmer pour avoir du contenu positif à te partager.",
+   "Je veux que tu t’entraînes à voir le positif. C’est un exercice que je devrais moi-même faire plus souvent, et ces derniers temps, tu as parfois tourné en rond sur certains sujets : j’aimerais que tu t’exerces là-dessus ! En parallèle, je le fais aussi tous les soirs."
+  ].forEach(function (t) { note.appendChild(el("p", "", t)); });
+  root.appendChild(note);
+
+  root.appendChild(el("h3", "sec", "Les règles"));
+  [
+   ["Tous les soirs, à partir du lundi 21 décembre.", "Pour chaque journée : 3 choses positives, avec pour chacune pourquoi elle est arrivée et ce que tu as fait pour qu’elle arrive."],
+   ["Avant 2 h du matin, le lendemain.", "Passé ce délai, la case de la journée est définitivement bloquée. L’heure qui compte est celle de ton téléphone (ton fuseau horaire)."],
+   ["Façon BeReal.", "La réponse de l’autre n’est visible qu’une fois que tu as complété la tienne. Sinon, elle est floutée."],
+   ["Une surprise.", "Si tu fais tout correctement tous les jours, une surprise t’attend la semaine prochaine :)"]
+  ].forEach(function (s, i) {
+    var p = el("p", "step"); p.appendChild(el("b", "", (i + 1) + ". " + s[0] + " ")); p.appendChild(document.createTextNode(s[1])); root.appendChild(p);
+  });
+
+  var box = el("div"); root.appendChild(box);
+  function fail(msg) { box.textContent = ""; box.appendChild(el("p", "", msg || "Le défi n’est pas disponible pour le moment. Réessaie un peu plus tard.")); }
+  function load() {
+    fetch("/api/gratitude?who=" + me + "&tz=" + encodeURIComponent(tz), {cache: "no-store"})
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(render).catch(function () { fail(); });
+  }
+  function itemsView(parent, items) {
+    items.forEach(function (it, i) {
+      var d = el("div", "gitem"); d.appendChild(el("b", "", (i + 1) + ". " + it.a));
+      d.appendChild(el("small", "", "Pourquoi : " + it.b)); d.appendChild(el("small", "", "Ce que j’ai fait : " + it.c));
+      parent.appendChild(d);
+    });
+  }
+  function form(date, prefill) {
+    var dk = "g3d_" + me + "_" + date, draft = {};
+    try { draft = JSON.parse(localStorage.getItem(dk) || "{}"); } catch (e) {}
+    var f = el("div", "gform"), fields = [];
+    for (var k = 0; k < 3; k++) {
+      (function (k) {
+        var fs = document.createElement("fieldset"); fs.appendChild(el("legend", "", "Bonne chose n°" + (k + 1)));
+        var base = "g-" + date + "-" + k, pre = (prefill && prefill[k]) || {};
+        function mk(kind, lab, tag, rows) {
+          var l = el("label", "", lab); l.htmlFor = base + kind;
+          var x = tag === "input" ? el("input") : el("textarea"); if (rows) x.rows = rows; x.id = base + kind;
+          x.value = (draft[kind + k] != null ? draft[kind + k] : pre[kind]) || "";
+          x.addEventListener("input", function () { draft[kind + k] = x.value; try { localStorage.setItem(dk, JSON.stringify(draft)); } catch (e) {} });
+          fs.appendChild(l); fs.appendChild(x); return x;
+        }
+        fields[k] = {a: mk("a", "Ce qui s’est bien passé", "input"), b: mk("b", "Pourquoi c’est arrivé", "area", 2), c: mk("c", "Ce que j’ai fait pour que ça arrive", "area", 2)};
+        f.appendChild(fs);
+      })(k);
+    }
+    var btn = el("button", "copy", "Valider ma journée"); btn.type = "button";
+    var msg = el("p", "copied"); msg.setAttribute("role", "status");
+    btn.addEventListener("click", function () {
+      var items = fields.map(function (x) { return {a: x.a.value.trim(), b: x.b.value.trim(), c: x.c.value.trim()}; });
+      if (items.some(function (i) { return i.a.length < 3 || i.b.length < 3 || i.c.length < 3; })) { msg.textContent = "Il faut remplir les 3 choses, avec le pourquoi et ce que tu as fait (quelques mots suffisent)."; return; }
+      btn.disabled = true; msg.textContent = "Envoi…";
+      fetch("/api/gratitude", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({who: me, tz: tz, date: date, items: items})})
+        .then(function (r) {
+          if (r.status === 403) { msg.textContent = "Trop tard : cette case est maintenant bloquée."; setTimeout(load, 1500); return null; }
+          if (!r.ok) throw new Error("x"); return r.json();
+        })
+        .then(function (d) { if (d) { try { localStorage.removeItem(dk); } catch (e) {} render(d); } })
+        .catch(function () { msg.textContent = "L’envoi a échoué. Réessaie dans un instant."; btn.disabled = false; });
+    });
+    f.appendChild(btn); f.appendChild(msg); return f;
+  }
+  function render(data) {
+    box.textContent = "";
+    box.appendChild(el("h3", "sec", "Ton exercice"));
+    box.appendChild(el("p", "tt", "Jours complétés : " + data.completed + " sur " + data.total));
+    if (data.surprise) box.appendChild(el("p", "", "Tout est complété : la surprise t’attend la semaine prochaine :)"));
+    Object.keys(data.days).sort().forEach(function (date) {
+      var day = data.days[date], card = el("div", "gcard"), open = day.status === "open" || !!day.mine && false;
+      var head = el("button", "ghead"); head.type = "button"; head.setAttribute("aria-expanded", "false");
+      head.appendChild(el("span", "", dayLabel(date)));
+      var badge = day.status === "future" ? "pas encore" : day.mine ? "complété" : day.status === "open" ? "ouvert" : "bloqué";
+      head.appendChild(el("span", "gbadge" + (day.status === "open" && !day.mine ? " on" : ""), badge));
+      var body = el("div"); body.style.display = "none";
+      head.addEventListener("click", function () { var o = body.style.display === "none"; body.style.display = o ? "" : "none"; head.setAttribute("aria-expanded", o ? "true" : "false"); });
+      var mine = el("div", "gpanel"); mine.appendChild(el("h4", "", meName));
+      if (day.mine) {
+        itemsView(mine, day.mine.items);
+        if (day.status === "open") {
+          var ed = el("button", "linkbtn", "Modifier"); ed.type = "button";
+          ed.addEventListener("click", function () { mine.textContent = ""; mine.appendChild(el("h4", "", meName)); mine.appendChild(form(date, day.mine.items)); });
+          mine.appendChild(ed);
+        }
+      } else if (day.status === "open") {
+        mine.appendChild(el("p", "", "À valider avant 2 h du matin, le " + dayShort(date, 1) + "."));
+        mine.appendChild(form(date));
+      } else if (day.status === "locked") {
+        mine.appendChild(el("p", "", "Case bloquée : cette journée n’a pas été complétée à temps."));
+      } else { mine.appendChild(el("p", "", "Cette case s’ouvre le " + dayShort(date) + ".")); }
+      var other = el("div", "gpanel"); other.appendChild(el("h4", "", otherName));
+      if (!day.other) other.appendChild(el("p", "", day.status === "future" ? "—" : otherName + " n’a pas encore répondu."));
+      else if (day.other.hidden) {
+        var fake = el("div", "blur"); fake.setAttribute("aria-hidden", "true");
+        [1, 2, 3].forEach(function (n) { var d = el("div", "gitem"); d.appendChild(el("b", "", n + ". Une chose positive qui s’est passée aujourd’hui")); d.appendChild(el("small", "", "Pourquoi : une raison qui explique ce moment")); d.appendChild(el("small", "", "Ce que j’ai fait : une petite action concrète")); fake.appendChild(d); });
+        other.appendChild(fake); other.appendChild(el("p", "copied", otherName + " a répondu. Complète ta journée pour voir sa réponse."));
+      } else itemsView(other, day.other.items);
+      body.appendChild(mine); body.appendChild(other);
+      card.appendChild(head); card.appendChild(body); box.appendChild(card);
+      if (day.status === "open") head.click();
+    });
+  }
+  load();
+}
 var w2 = document.getElementById("w2");
 if (w2) buildQuiz(w2);
 var w3 = document.getElementById("w3");
@@ -858,6 +988,8 @@ var w6 = document.getElementById("w6");
 if (w6) buildWeek6(w6);
 var w7 = document.getElementById("w7");
 if (w7) buildWeek7(w7);
+var w8 = document.getElementById("w8");
+if (w8) buildWeek8(w8);
 loadSaved();
 
 var st = document.getElementById("status");
