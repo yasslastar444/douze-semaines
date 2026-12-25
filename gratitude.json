@@ -174,5 +174,28 @@
       "t": 1798152225624,
       "tz": "Europe/Brussels"
     }
+  },
+  "2026-12-25": {
+    "f": {
+      "items": [
+        {
+          "a": "Sushi",
+          "b": "J’ai été mangé un sushi avec un mec que j’ai rencontré ici de façon random, c’était bon!!!",
+          "c": "Accepter l’invitation d’un inconnu ahahah"
+        },
+        {
+          "a": "Préparation de ma valise 😎",
+          "b": "J’ai commencé à préparer ma valise, trooooop cool car je vois enfin le bout du tunnel",
+          "c": "Content car ça me remotive à faire des trucs"
+        },
+        {
+          "a": "J’AI SURVÉCU À UN TREMBLEMENT DE TERRE",
+          "b": "Frrrrrrr histoire de dingue je suis un survivant !!!!!!!!! Je te jure je voulais trop vivre une catastrophe naturelle en étant ici je suis trop refait mdrrr",
+          "c": "J’AI SURVÉCUUUUUUUU"
+        }
+      ],
+      "t": 1798213805815,
+      "tz": "Asia/Tokyo"
+    }
   }
 }
