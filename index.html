@@ -150,7 +150,7 @@ var WEEKS = [
   {t:"Questions entre deux moments", b:"<div id='w6'></div>"},
   {t:"1 week with me", b:"<div id='w7'></div>"},
   {t:"Trois bonnes choses", b:"<div id='w8'></div>"},
-  {t:"Ce que le voyage m’apprend", b:"<p class='todo'>À remplacer : une photo, un lieu, une chose que tu n’avais pas prévue.</p>"},
+  {t:"À ton tour", b:"<div id='w9'></div>"},
   {t:"Un morceau en cours de route", b:"<p class='todo'>À remplacer par un extrait audio d’un titre en chantier.</p>"},
   {t:"Ce que j’ai hâte de faire avec toi", b:"<p class='todo'>À remplacer par ta liste, même courte.</p>"},
   {t:"Bientôt", b:"<p>Le dernier dimanche. La suite, on l’écrit ensemble.</p><p class='todo'>À remplacer par ton mot de fin.</p>"}
@@ -976,6 +976,32 @@ function buildWeek8(root) {
   }
   load();
 }
+
+function buildWeek9(root) {
+  var note = el("div", "note");
+  note.appendChild(el("p", "", "Je suis vraiment reconnaissant de ton implication pendant toutes les semaines qui ont précédé. Merci d’avoir joué le jeu."));
+  note.appendChild(el("p", "", "Cette fois-ci, c’est à toi : à toi d’être un peu créatif et de me proposer quelque chose."));
+  note.appendChild(el("p", "", "J’en profite que ce soient tes congés pour que tu te sortes un peu les doigts du cul ;) et que tu puisses me prouver que tu t’impliques aussi, « vu qu’apparemment tu veux travailler là-dessus et montrer plus ce que tu penses » ;)"));
+  root.appendChild(note);
+  root.appendChild(el("h3", "sec", "Ta proposition"));
+  root.appendChild(el("p", "", "Pas de cadre imposé : choisis ce que tu veux, et surprends-moi. Décris-la ici, et tu peux ajouter un lien (playlist, vidéo, photos, document) pour aller plus loin."));
+  [
+    ["u0", "Le nom de ton activité", "input", 0],
+    ["u1", "En quoi ça consiste", "area", 4],
+    ["u2", "Ce que tu attends de moi", "area", 3],
+    ["u3", "Quand, et à quel rythme", "input", 0],
+    ["u4", "Pourquoi tu as choisi ça", "area", 3],
+    ["u5", "Un lien ou un contenu à me montrer (facultatif)", "input", 0]
+  ].forEach(function (f) {
+    var key = f[0], d = el("div", "q"), l = el("label", "", f[1]); l.htmlFor = key;
+    var x = f[2] === "input" ? el("input") : el("textarea"); if (f[3]) x.rows = f[3];
+    x.id = key; x.placeholder = "Ta réponse";
+    FIELDS[key] = {tx: x}; x.value = (STORE[key] || {}).w || "";
+    x.addEventListener("input", function () { STORE[key] = {w: x.value}; persist(); });
+    d.appendChild(l); d.appendChild(x); root.appendChild(d);
+  });
+  saveButton(root);
+}
 var w2 = document.getElementById("w2");
 if (w2) buildQuiz(w2);
 var w3 = document.getElementById("w3");
@@ -990,6 +1016,8 @@ var w7 = document.getElementById("w7");
 if (w7) buildWeek7(w7);
 var w8 = document.getElementById("w8");
 if (w8) buildWeek8(w8);
+var w9 = document.getElementById("w9");
+if (w9) buildWeek9(w9);
 loadSaved();
 
 var st = document.getElementById("status");
