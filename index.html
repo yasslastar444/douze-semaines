@@ -60,6 +60,25 @@ input[type=radio]{width:auto;margin:0 .6rem 0 0;accent-color:var(--accent)}
 .opt.wrong{border-style:dashed;text-decoration:line-through;color:var(--mute)}
 button.copy:disabled{opacity:.45;cursor:not-allowed}
 .quiz-btn{margin-bottom:.4rem}
+.cnt,.cdleft{font-size:.8rem;color:var(--mute);margin:.2rem 0 .6rem}
+.swotintro p{max-width:34rem}
+:root[data-season="taiwan-day"]{--bg:#FBF1CF;--ink:#3B2314;--mute:#7A5A3F;--line:#E4CF8D;--accent:#C8321E;--on-accent:#FFF6DC;--jade:#2F7F6F}
+:root[data-season="taiwan-night"]{--bg:#1A1030;--ink:#FFF1C9;--mute:#C4B5E0;--line:rgba(255,241,201,.25);--accent:#FF4F8B;--on-accent:#1A1030;--jade:#35E0E6;color-scheme:dark}
+:root[data-season^="taiwan"] .cd-fill{background:linear-gradient(90deg,var(--jade),var(--accent))}
+:root[data-season="taiwan-night"] h1{text-shadow:0 0 16px rgba(53,224,230,.35)}
+:root[data-season="taiwan-night"] .season{text-shadow:0 0 9px rgba(255,79,139,.85)}
+:root[data-season="taiwan-night"] .cd-fill{box-shadow:0 0 8px var(--accent)}
+:root[data-season="taiwan-night"] .bulb{filter:drop-shadow(0 0 5px rgba(255,79,139,.9))}
+.season{font-family:"Bricolage Grotesque","Noto Sans TC","PingFang TC","Microsoft JhengHei","Helvetica Neue",Arial,sans-serif}
+.cd-plane.scooter{width:2.1rem;height:1.6rem;transform:translate(-50%,-50%)}
+.noanim .bulb{animation:none}
+.thmenu{position:fixed;right:max(1rem,env(safe-area-inset-right,0px));bottom:calc(max(1rem,env(safe-area-inset-bottom,0px)) + 2.8rem);z-index:36;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:.8rem;padding:.7rem .95rem;min-width:14rem;box-shadow:0 8px 28px rgba(0,0,0,.25)}
+.thmenu[hidden]{display:none}
+.thmenu fieldset{border:0;margin:0;padding:0}
+.thmenu legend{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;font-weight:800;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);padding:0 0 .3rem}
+.thmenu label{display:flex;align-items:center;gap:.2rem;padding:.3rem 0;cursor:pointer;font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;font-size:.95rem}
+.thmenu input[type=radio],.thmenu input[type=checkbox]{width:auto;height:auto;margin:0 .55rem 0 0}
+.thmenu hr{border:0;border-top:1px solid var(--line);margin:.5rem 0}
 .gcard{border-bottom:1px solid var(--line);padding:.4rem 0;max-width:34rem}
 .ghead{display:flex;justify-content:space-between;align-items:center;gap:.7rem;width:100%;background:none;border:0;color:var(--ink);font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;font-weight:800;font-size:1.1rem;padding:.6rem 0;cursor:pointer;text-align:left}
 .ghead:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -234,6 +253,7 @@ function loadSaved() {
       });
       persist();
       if (window.W6REFRESH) window.W6REFRESH();
+      if (window.W9REFRESH) window.W9REFRESH();
     })
     .catch(function () {});
 }
@@ -490,6 +510,8 @@ function buildWeek3(root) {
 }
 
 var CAP_DATE = new Date(2027, 0, 1);
+// Capsule de Yass : texte chiffré seulement (le mot de passe n’est pas dans le code)
+var YASS_CAPSULE = {"salt": "tNVz7IinIt7+OAlYtQAp/A==", "iv": "S4/Y6fg8qDbB5iCw", "data": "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"};
 var CAP_REQ = [["letter","ton texte"],["p1","la photo 1"],["p2","la photo 2"],["fier","ce dont tu es fier"],["ameliorer","ce que tu veux améliorer"],["r0","la résolution 1"],["r1","la résolution 2"],["r2","la résolution 3"],["o0","l’objectif 1"],["o1","l’objectif 2"],["o2","l’objectif 3"]];
 
 function b64(u8) { var s = "", i = 0; for (; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); }
@@ -609,23 +631,24 @@ function buildCapsule(root) {
     view.appendChild(c1); view.appendChild(c2); view.appendChild(btn); view.appendChild(msg);
   }
 
-  function renderOpened(d, host) {
+  function renderOpened(d, host, nm) {
+    nm = nm || "il";
     host.textContent = "";
     function sec(t) { host.appendChild(el("h4", "sub", t)); }
     function para(t) { host.appendChild(el("p", "pre", t)); }
-    host.appendChild(el("h3", "sec", "La capsule"));
-    sec("Le texte"); para(d.letter);
-    sec("Les photos");
+    host.appendChild(el("h3", "sec", nm === "il" ? "La capsule" : "La capsule de " + nm));
+    sec(nm === "il" ? "Le texte" : "La lettre"); para(d.letter);
+    if (d.p1 || d.p2) sec("Les photos");
     [1, 2].forEach(function (n) {
       if (!d["p" + n]) return;
       var im = el("img", "ph"); im.src = d["p" + n]; im.alt = "Photo " + n; host.appendChild(im);
       if (d["c" + n]) para(d["c" + n]);
     });
-    sec("Ce dont il est fier en 2026"); para(d.fier);
-    sec("Ce qu’il veut améliorer en 2027"); para(d.ameliorer);
+    sec("Ce dont " + nm + " est fier en 2026"); para(d.fier);
+    sec("Ce que " + nm + " veut améliorer en 2027"); para(d.ameliorer);
     sec("Ses 3 résolutions"); [0, 1, 2].forEach(function (i) { para((i + 1) + ". " + d["r" + i]); });
     sec("Ses 3 objectifs pour 2027"); [0, 1, 2].forEach(function (i) { para((i + 1) + ". " + d["o" + i]); });
-    [["mot", "Son mot pour résumer 2026"], ["moment", "Le moment à ne pas oublier"], ["appris", "Ce qu’il a appris sur lui en 2026"], ["promesse", "Sa promesse pour 2027"], ["question", "Sa question pour le 1er janvier"]].forEach(function (x) {
+    [["mot", "Son mot pour résumer 2026"], ["moment", "Le moment à ne pas oublier"], ["appris", "Ce que " + nm + " a appris sur lui en 2026"], ["promesse", "Sa promesse pour 2027"], ["question", "Sa question pour le 1er janvier"]].forEach(function (x) {
       if ((d[x[0]] || "").trim()) { sec(x[1]); para(d[x[0]]); }
     });
   }
@@ -657,6 +680,22 @@ function buildCapsule(root) {
     .then(function (r) { return r.ok ? r.json() : {}; })
     .then(function (box) { if (box && box.data) renderSealed(box); else renderForm(); })
     .catch(function () { renderForm(); });
+
+  // ----- la capsule de Yass, à ouvrir avec le mot de passe -----
+  root.appendChild(el("h3", "sec", "La capsule de Yass"));
+  root.appendChild(el("p", "", "J’ai aussi scellé la mienne avant de partir. Elle s’ouvre le 1er janvier 2027, avec le mot de passe que je te donne."));
+  var canY = preview || new Date() >= CAP_DATE;
+  var yd = el("div", "q"), yl = el("label", "", "Mot de passe"); yl.htmlFor = "c-yopen";
+  var yi = el("input"); yi.type = "password"; yi.id = "c-yopen"; yi.placeholder = "Le mot de passe"; yi.disabled = !canY;
+  var yb = el("button", "copy", "Ouvrir la capsule de Yass"); yb.type = "button"; yb.disabled = !canY;
+  var ym = el("p", "copied"); ym.setAttribute("role", "status"); if (!canY) ym.textContent = "Elle s’ouvrira le 1er janvier 2027.";
+  var yo = el("div");
+  yb.addEventListener("click", function () {
+    ym.textContent = "Ouverture…";
+    capDecrypt(YASS_CAPSULE, yi.value.trim()).then(function (data) { ym.textContent = ""; renderOpened(data, yo, "Yass"); })
+      .catch(function () { ym.textContent = "Ce n’est pas le bon mot de passe."; });
+  });
+  yd.appendChild(yl); yd.appendChild(yi); root.appendChild(yd); root.appendChild(yb); root.appendChild(ym); root.appendChild(yo);
 }
 
 function buildWeek5(root) {
@@ -979,16 +1018,16 @@ function buildWeek8(root) {
 
 function buildWeek9(root) {
   var note = el("div", "note");
-  note.appendChild(el("p", "", "François, j'espère que tu te remets un peu de ta surprise lol et de la petite collection de vidéos (certaines datant de 2022!), sache que je suis vraiment reconnaissant de ton implication pendant toutes les semaines qui ont précédé. Merci d’avoir joué le jeu."));
-  note.appendChild(el("p", "", "Cette fois-ci, c’est à toi d’être un peu créatif et de me proposer quelque chose."));
-  note.appendChild(el("p", "", "J’en profite que ce soient tes congés pour que tu te sortes un peu les doigts du cul ;) et que tu puisses me prouver que tu t’impliques aussi, vu qu’apparemment tu veux travailler là-dessus et montrer plus ce que tu penses monsieur sans empathie ;)"));
+  note.appendChild(el("p", "", "Je suis vraiment reconnaissant de ton implication pendant toutes les semaines qui ont précédé. Merci d’avoir joué le jeu."));
+  note.appendChild(el("p", "", "Cette fois-ci, c’est à toi : à toi d’être un peu créatif et de me proposer quelque chose."));
+  note.appendChild(el("p", "", "J’en profite que ce soient tes congés pour que tu te sortes un peu les doigts du cul ;) et que tu puisses me prouver que tu t’impliques aussi, « vu qu’apparemment tu veux travailler là-dessus et montrer plus ce que tu penses » ;)"));
   root.appendChild(note);
   root.appendChild(el("h3", "sec", "Ta proposition"));
-  root.appendChild(el("p", "", "Pas de cadre imposé : choisis ce que tu veux, et surprends-moi. Décris-la ici, et tu peux ajouter un lien (playlist, vidéo, photos, document) pour aller plus loin. Volontairement pour une fois, je te donne pas de piste, tu te débrouilles. Fais un truc cool, j'ai des attentes hautes :)"));
+  root.appendChild(el("p", "", "Pas de cadre imposé : choisis ce que tu veux, et surprends-moi. Décris-la ici, et tu peux ajouter un lien (playlist, vidéo, photos, document) pour aller plus loin."));
   [
     ["u0", "Le nom de ton activité", "input", 0],
     ["u1", "En quoi ça consiste", "area", 4],
-    ["u2", "Ce que tu attends de moi/nous", "area", 3],
+    ["u2", "Ce que tu attends de moi", "area", 3],
     ["u3", "Quand, et à quel rythme", "input", 0],
     ["u4", "Pourquoi tu as choisi ça", "area", 3],
     ["u5", "Un lien ou un contenu à me montrer (facultatif)", "input", 0]
@@ -1001,6 +1040,123 @@ function buildWeek9(root) {
     d.appendChild(l); d.appendChild(x); root.appendChild(d);
   });
   saveButton(root);
+  buildSwot(root);
+}
+
+function buildSwot(root) {
+  var me = YASSIR ? "ys" : "s", ot = YASSIR ? "s" : "ys";
+  var meName = YASSIR ? "Yass" : "François", otName = YASSIR ? "François" : "Yass";
+  var DAY7 = 7 * 86400000, MIN = 150;
+  var SLOTS = [
+    {t: "Point positif n°1", neg: false}, {t: "Point positif n°2", neg: false}, {t: "Point positif n°3", neg: false},
+    {t: "Point à améliorer n°1", neg: true}, {t: "Point à améliorer n°2", neg: true}, {t: "Point à améliorer n°3", neg: true}
+  ];
+  var title = el("h3", "sec", ""); root.appendChild(title);
+  root.appendChild(el("p", "hm", "Activité proposée par François"));
+  function updateTitle() { var n = ((STORE.u0 || {}).w || "").trim(); title.textContent = n || "Forces et points à améliorer"; }
+  updateTitle();
+  var u0el = document.getElementById("u0"); if (u0el) u0el.addEventListener("input", updateTitle);
+  var intro = el("div", "swotintro");
+  [
+   "Cette semaine, je te propose une activité qui aura deux buts. Le premier est d’apprendre à encore mieux se connaître l’un l’autre. Le deuxième est de poser un regard sur nous-mêmes, afin de peut-être se donner envie de s’améliorer en 2027.",
+   "On va faire une sorte d’analyse SWOT de nous-mêmes, mais en deux parties : les points positifs et les points négatifs (en gros). Chacun doit trouver 3 points positifs et 3 points négatifs chez soi.",
+   "Ça doit être profond : pas « je suis jovial, j’apporte de la bonne humeur », ni « je suis têtu, je n’aime pas dire pardon », haha.",
+   "Dans les points positifs, il faut vraiment trois aspects de toi qui sont ton moteur dans la vie : tes valeurs, ce que tu comptes développer à l’avenir, etc.",
+   "La partie la plus difficile sera les points à améliorer. Il faut trouver trois aspects négatifs chez toi que tu comptes, si tu le souhaites et si c’est réalisable, améliorer en 2027. Il ne s’agit pas forcément de bonnes résolutions, mais d’aspects qui nuisent à ton développement personnel ou à tes relations, par exemple. Si tu le souhaites, tu peux proposer des idées pour les améliorer en 2027.",
+   "Un exemple qui n’est pas mon cas. Positif : j’ai une capacité d’anticipation mêlée à une capacité de sauvetage : dans la vie de tous les jours, je vois tous les dangers et j’ai déjà sauvé 5 personnes d’une mort certaine et pourtant inévitable, grâce à ce pouvoir. Je le développe en… (bla-bla : ça doit être long, pas juste une phrase superficielle). Négatif : j’adore voir les gens souffrir : dès que je peux, au magasin par exemple, je fais tomber des affaires pour faire trébucher les gens, et c’est quelque chose qui me motive dans la vie. Je sais que c’est mal, donc je vais aller me faire soigner, et en 2027 je compte faire ceci, cela et cela pour m’améliorer. Bla-bla-bla, j’explique à nouveau.",
+   "On a appris à se connaître, on a beaucoup parlé, notamment à la Bourse. Avec la nouvelle année qui arrive, c’est la période des bonnes résolutions, mais au-delà de celles-ci, il y a aussi les bonnes améliorations, appelons-les ainsi. Et pour les aspects positifs, il y a ce qu’on faisait déjà bien avant, qu’on peut continuer à développer.",
+   "Tout cet exercice sert à se connaître, parfois à se conseiller, à s’encourager. C’est aussi une question de transparence : créer un avenir potentiel, c’est savoir se confier sur ses points faibles, mais aussi partager ses qualités.",
+   "Pour que ça se passe bien, c’est éphémère : chaque réponse est masquée et floutée 7 jours après avoir été postée. Si on veut de la profondeur et de la sincérité, il faut être sûr que les réponses repartent dans les profondeurs aussi :)"
+  ].forEach(function (t) { intro.appendChild(el("p", "", t)); });
+  root.appendChild(intro);
+  root.appendChild(el("p", "hm", "Chaque point fait au moins " + MIN + " caractères, sans maximum. Tu ne vois le point de l’autre qu’une fois le tien posté (sinon il est flouté). Chaque réponse a son compte à rebours."));
+
+  var host = el("div"); root.appendChild(host);
+  var slots = [], editing = {}, sigs = {}, cds = [];
+  function get(p, i) { return STORE[p + i] || null; }
+  function gone(e) { return !!(e && e.d && Date.now() - e.d >= DAY7); }
+  function fmt(ms) {
+    var m = Math.max(0, Math.floor(ms / 60000)), d = Math.floor(m / 1440), hh = Math.floor((m % 1440) / 60), mi = m % 60;
+    return d ? d + " j " + hh + " h" : hh ? hh + " h " + mi + " min" : mi + " min";
+  }
+  function countdown(parent, e) {
+    var c = el("p", "cdleft"); parent.appendChild(c);
+    var rec = {el: c, e: e}; cds.push(rec); tickOne(rec);
+  }
+  function tickOne(r) { r.el.textContent = "Disparaît dans " + fmt(r.e.d + DAY7 - Date.now()); }
+  function fakeBlur(parent) {
+    var f = el("div", "blur"); f.setAttribute("aria-hidden", "true");
+    f.appendChild(el("p", "", "Un aspect profond de moi qui compte vraiment, avec ses raisons, ses conséquences et ce que je compte en faire dans les mois qui viennent. Une longue réponse écrite avec sincérité."));
+    parent.appendChild(f);
+  }
+  function send() {
+    return fetch("/api/save", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(savePayload())})
+      .then(function (r) { return r.ok; }).catch(function () { return false; });
+  }
+  function view(parent, e, neg) {
+    parent.appendChild(el("p", "pre", e.w));
+    if (neg && (e.i || "").trim()) { parent.appendChild(el("p", "hm", "Idées pour 2027 :")); parent.appendChild(el("p", "pre", e.i)); }
+  }
+  function editor(i, prefill, onDone) {
+    var neg = SLOTS[i].neg, dk = "swot_" + me + i, draft = {};
+    try { draft = JSON.parse(localStorage.getItem(dk) || "{}"); } catch (x) {}
+    var wrap = el("div");
+    var tx = el("textarea"); tx.rows = 7; tx.placeholder = "Ta réponse (au moins " + MIN + " caractères)"; tx.setAttribute("aria-label", SLOTS[i].t);
+    tx.value = draft.w != null ? draft.w : (prefill ? prefill.w : "");
+    var cnt = el("p", "cnt"); wrap.appendChild(tx); wrap.appendChild(cnt);
+    var idea = null;
+    if (neg) {
+      idea = el("textarea"); idea.rows = 4; idea.placeholder = "Idées pour t’améliorer en 2027 (facultatif)"; idea.setAttribute("aria-label", "Idées pour t’améliorer en 2027");
+      idea.value = draft.i != null ? draft.i : (prefill ? prefill.i || "" : ""); wrap.appendChild(idea);
+    }
+    function upd() { var n = tx.value.trim().length; cnt.textContent = n + " / " + MIN + " caractères minimum"; }
+    function saveDraft() { try { localStorage.setItem(dk, JSON.stringify({w: tx.value, i: idea ? idea.value : ""})); } catch (x) {} }
+    tx.addEventListener("input", function () { upd(); saveDraft(); }); if (idea) idea.addEventListener("input", saveDraft); upd();
+    var btn = el("button", "copy", "Valider ce point"); btn.type = "button";
+    var msg = el("p", "copied"); msg.setAttribute("role", "status");
+    btn.addEventListener("click", function () {
+      var w = tx.value.trim();
+      if (w.length < MIN) { msg.textContent = "Il manque encore " + (MIN - w.length) + " caractères : sois un peu plus profond."; return; }
+      var old = get(me, i);
+      STORE[me + i] = {w: w, i: idea ? idea.value.trim() : "", d: (old && old.d) || Date.now()}; persist();
+      btn.disabled = true; msg.textContent = "Enregistrement…";
+      send().then(function (ok) {
+        try { localStorage.removeItem(dk); } catch (x) {}
+        editing[i] = false; renderSlot(i, true);
+        if (!ok) { var s = slots[i]; if (s) s.appendChild(el("p", "copied", "Enregistré sur ton appareil, mais l’envoi a échoué : valide un autre point pour réessayer.")); }
+      });
+    });
+    wrap.appendChild(btn); wrap.appendChild(msg); return wrap;
+  }
+  function renderSlot(i, force) {
+    var mine = get(me, i), theirs = get(ot, i);
+    var sig = JSON.stringify([mine && [mine.d, mine.w, mine.i], theirs && [theirs.d, theirs.w, theirs.i], !!editing[i], gone(mine), gone(theirs)]);
+    if (!force && sigs[i] === sig) return; sigs[i] = sig;
+    cds = cds.filter(function (r) { return slots[i] ? !slots[i].contains(r.el) : true; });
+    var s = slots[i]; s.textContent = "";
+    s.appendChild(el("h4", "sub", SLOTS[i].t));
+    var a = el("div", "gpanel"); a.appendChild(el("h4", "", meName));
+    if (editing[i]) a.appendChild(editor(i, mine));
+    else if (mine && gone(mine)) { fakeBlur(a); a.appendChild(el("p", "copied", "Cette réponse a disparu, comme prévu.")); }
+    else if (mine) {
+      view(a, mine, SLOTS[i].neg); countdown(a, mine);
+      var ed = el("button", "linkbtn", "Modifier"); ed.type = "button";
+      ed.addEventListener("click", function () { editing[i] = true; renderSlot(i, true); }); a.appendChild(ed);
+    } else a.appendChild(editor(i, null));
+    var b = el("div", "gpanel"); b.appendChild(el("h4", "", otName));
+    if (!theirs) b.appendChild(el("p", "", otName + " n’a pas encore écrit ce point."));
+    else if (gone(theirs)) { fakeBlur(b); b.appendChild(el("p", "copied", "Cette réponse a disparu, comme prévu.")); }
+    else if (!mine) { fakeBlur(b); b.appendChild(el("p", "copied", otName + " a écrit ce point. Écris le tien pour le voir.")); }
+    else { view(b, theirs, SLOTS[i].neg); countdown(b, theirs); }
+    s.appendChild(a); s.appendChild(b);
+  }
+  SLOTS.forEach(function (x, i) { var d = el("div", "swotslot"); host.appendChild(d); slots[i] = d; renderSlot(i, true); });
+  function tick() {
+    cds.forEach(tickOne);
+    SLOTS.forEach(function (x, i) { renderSlot(i, false); });
+  }
+  setInterval(tick, 30000);
+  window.W9REFRESH = function () { updateTitle(); SLOTS.forEach(function (x, i) { renderSlot(i, false); }); };
 }
 var w2 = document.getElementById("w2");
 if (w2) buildQuiz(w2);
@@ -1030,7 +1186,7 @@ if (!preview && now < START) {
   st.textContent = "Semaine " + opened + " sur " + WEEKS.length + ". Prochaine page le " + next + ".";
 }
 
-// ===== Ambiance de saison + décompte avant le retour =====
+// ===== Thèmes (choisis parmi ceux déjà débloqués) + décompte avant le retour =====
 (function () {
   var D = 86400000;
   var BEG = new Date(2026, 10, 3);   // départ : 3 novembre 2026
@@ -1042,30 +1198,59 @@ if (!preview && now < START) {
     return new Date(n.getFullYear(), n.getMonth(), n.getDate());
   }
   function dnum(d) { return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / D); }
-  function season(t) {
+
+  // ----- les thèmes et leur date de déblocage -----
+  var THEMES = [
+    {id: "classic", name: "Classique", from: null},
+    {id: "xmas", name: "Noël", from: new Date(2026, 11, 1)},
+    {id: "newyear", name: "Nouvel An", from: new Date(2027, 0, 1)},
+    {id: "taiwan-day", name: "Taïwan · jour", from: new Date(2027, 0, 8)},
+    {id: "taiwan-night", name: "Taïwan · nuit", from: new Date(2027, 0, 8)}
+  ];
+  var FX = {"xmas": "snow", "newyear": "confetti", "taiwan-day": "lantern", "taiwan-night": "lantern"};
+  var BG = {"classic": "#FFF4C2", "xmas": "#A3162A", "newyear": "#14203F", "taiwan-day": "#FBF1CF", "taiwan-night": "#1A1030"};
+  function unlocked(th, t) { return !th.from || dnum(t) >= dnum(th.from); }
+  function autoTheme(t) {
     var m = t.getMonth(), d = t.getDate();
-    if (m === 11 && d <= 26) return "xmas";      // du 1er au 26 décembre
-    if (m === 0 && d <= 7) return "newyear";     // du 1er au 7 janvier
+    if (m === 11 && d <= 26) return "xmas";                        // du 1er au 26 décembre
+    if (m === 0 && d <= 7) return "newyear";                       // du 1er au 7 janvier
+    if (m === 0 && d >= 8 && d <= 25) return "taiwan-day";         // séjour à Taïwan : du 8 au 25 janvier
+    return "classic";
+  }
+  function greeting(id, t) {
+    var m = t.getMonth(), d = t.getDate();
+    if (id === "xmas" && m === 11 && (d === 24 || d === 25)) return "Joyeux Noël";
+    if (id === "newyear" && m === 0 && d === 1) return "Bonne année 2027 !";
     return "";
   }
-  function label(t, s) {
-    var m = t.getMonth(), d = t.getDate();
-    if (s === "xmas") return (d === 24 || d === 25) ? "Joyeux Noël" : "Édition de Noël";
-    if (s === "newyear") return d === 1 ? "Bonne année 2027 !" : "Édition Nouvel An";
+  function label(id, t) {
+    var g = greeting(id, t); if (g) return g;
+    if (id === "xmas") return "Édition de Noël";
+    if (id === "newyear") return "Édition Nouvel An";
+    if (id === "taiwan-day") return "Édition Taïwan · 你好";
+    if (id === "taiwan-night") return "Édition Taïwan de nuit · 夜市";
     return "";
   }
   var NS = "http://www.w3.org/2000/svg";
   function svg(tag, attrs) { var n = document.createElementNS(NS, tag); for (var k in attrs) n.setAttribute(k, attrs[k]); return n; }
   var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var t0 = today(), pref = "auto", fxOff = false;
+  try { pref = localStorage.getItem("theme") || "auto"; fxOff = localStorage.getItem("fx") === "off"; } catch (e) {}
+  function effective() {
+    if (pref !== "auto") { var th = THEMES.filter(function (x) { return x.id === pref; })[0]; if (th && unlocked(th, t0)) return th.id; }
+    return autoTheme(t0);
+  }
 
-  // ----- guirlande -----
-  var garland = null;
-  function drawGarland(s) {
+  // ----- guirlande (ampoules ou lanternes) -----
+  var garland = null, curTheme = "classic";
+  function drawGarland(id) {
     if (!garland) return;
-    var W = document.documentElement.clientWidth || 360, n = Math.max(2, Math.ceil(W / 130)), sw = W / n, sag = 20;
-    var cols = s === "xmas" ? ["#F2C14E", "#5FB87A", "#FFF4C2"] : ["#E8B84A", "#7FA8E8", "#FFF4C2"];
-    garland.textContent = "";
-    garland.setAttribute("viewBox", "0 0 " + W + " 44");
+    var tw = id.indexOf("taiwan") === 0, H = tw ? 58 : 44;
+    var W = document.documentElement.clientWidth || 360, n = Math.max(2, Math.ceil(W / (tw ? 150 : 130))), sw = W / n, sag = 20;
+    var cols = id === "xmas" ? ["#F2C14E", "#5FB87A", "#FFF4C2"] : id === "newyear" ? ["#E8B84A", "#7FA8E8", "#FFF4C2"] :
+               id === "taiwan-day" ? ["#C8321E", "#E0A526", "#2F7F6F"] : ["#FF4F8B", "#35E0E6", "#FFE066"];
+    garland.textContent = ""; garland.style.height = H + "px";
+    garland.setAttribute("viewBox", "0 0 " + W + " " + H);
     var k = 0;
     for (var i = 0; i < n; i++) {
       var x0 = i * sw, x1 = x0 + sw, cx = x0 + sw / 2, y0 = 4, cy = y0 + 2 * sag;
@@ -1073,72 +1258,88 @@ if (!preview && now < START) {
       [0.2, 0.5, 0.8].forEach(function (t) {
         var x = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * cx + t * t * x1;
         var y = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * cy + t * t * y0;
-        var c = cols[k % 3], delay = ((k * 0.7) % 2.6).toFixed(2);
-        garland.appendChild(svg("rect", {x: x - 2, y: y, width: 4, height: 4, "class": "gc"}));
-        var b = svg("ellipse", {cx: x, cy: y + 9, rx: 4.6, ry: 6, fill: c, "class": "bulb"});
-        b.style.animationDelay = "-" + delay + "s";
-        garland.appendChild(b); k++;
+        var c = cols[k % 3], delay = ((k * 0.7) % 2.6).toFixed(2), b;
+        if (tw) {
+          garland.appendChild(svg("line", {x1: x, y1: y, x2: x, y2: y + 6, "class": "gw"}));
+          garland.appendChild(svg("rect", {x: x - 3.5, y: y + 5, width: 7, height: 3, fill: "#D4A017"}));
+          b = svg("ellipse", {cx: x, cy: y + 16, rx: 7.5, ry: 9, fill: c, "class": "bulb"});
+          garland.appendChild(b);
+          garland.appendChild(svg("rect", {x: x - 3.5, y: y + 24, width: 7, height: 2.5, fill: "#D4A017"}));
+          garland.appendChild(svg("line", {x1: x, y1: y + 26.5, x2: x, y2: y + 32, stroke: "#D4A017", "stroke-width": "1.2"}));
+        } else {
+          garland.appendChild(svg("rect", {x: x - 2, y: y, width: 4, height: 4, "class": "gc"}));
+          b = svg("ellipse", {cx: x, cy: y + 9, rx: 4.6, ry: 6, fill: c, "class": "bulb"});
+          garland.appendChild(b);
+        }
+        b.style.animationDelay = "-" + delay + "s"; k++;
       });
     }
   }
 
-  // ----- neige / confettis -----
-  var cv = null, ctx = null, parts = [], raf = 0, fxKind = "", running = false;
+  // ----- effets : neige, confettis, lanternes célestes -----
+  var cv = null, ctx = null, parts = [], raf = 0, kind = "", running = false;
   function fxSize() { if (!cv) return; var r = Math.min(window.devicePixelRatio || 1, 2); cv.width = innerWidth * r; cv.height = innerHeight * r; ctx.setTransform(r, 0, 0, r, 0, 0); }
+  function ensureCanvas() {
+    if (cv) return true;
+    var c = document.createElement("canvas"); c.className = "fx"; c.setAttribute("aria-hidden", "true");
+    var x = c.getContext && c.getContext("2d"); if (!x) return false;
+    cv = c; ctx = x; document.body.appendChild(cv); fxSize(); window.addEventListener("resize", fxSize); return true;
+  }
   function mk(first) {
     var W = innerWidth, H = innerHeight;
-    if (fxKind === "snow") return {x: Math.random() * W, y: first ? Math.random() * H : -10, r: 1 + Math.random() * 2.4, v: .35 + Math.random() * .8, ph: Math.random() * 6.28, a: 8 + Math.random() * 14};
+    if (kind === "snow") return {x: Math.random() * W, y: first ? Math.random() * H : -10, r: 1 + Math.random() * 2.4, v: .35 + Math.random() * .8, ph: Math.random() * 6.28, a: 8 + Math.random() * 14};
+    if (kind === "lantern") return {x: Math.random() * W, y: first ? Math.random() * H : H + 30, s: 7 + Math.random() * 9, v: .25 + Math.random() * .45, ph: Math.random() * 6.28, a: 10 + Math.random() * 16};
     var cols = ["#E8B84A", "#FFF4C2", "#C0243C", "#7FA8E8"];
     return {x: Math.random() * W, y: first ? Math.random() * H : -10, w: 5 + Math.random() * 4, h: 3 + Math.random() * 3, v: .7 + Math.random() * 1.4, ph: Math.random() * 6.28, rot: Math.random() * 6.28, vr: (Math.random() - .5) * .1, c: cols[Math.floor(Math.random() * cols.length)]};
   }
-  function frame(ts) {
+  function frame() {
     if (!running) return;
-    var W = innerWidth, H = innerHeight; ctx.clearRect(0, 0, W, H);
+    var W = innerWidth, H = innerHeight, night = curTheme === "taiwan-night"; ctx.clearRect(0, 0, W, H);
     parts.forEach(function (p, i) {
-      p.y += p.v; p.ph += .01;
-      var x = p.x + Math.sin(p.ph) * (p.a || 10);
-      if (fxKind === "snow") {
-        ctx.shadowColor = "rgba(0,0,0,.25)"; ctx.shadowBlur = 3; ctx.fillStyle = "#fff";
+      p.ph += .01; var x = p.x + Math.sin(p.ph) * (p.a || 10);
+      if (kind === "snow") {
+        p.y += p.v; ctx.shadowColor = "rgba(0,0,0,.25)"; ctx.shadowBlur = 3; ctx.fillStyle = "#fff";
         ctx.beginPath(); ctx.arc(x, p.y, p.r, 0, 6.283); ctx.fill();
+        if (p.y > H + 12) parts[i] = mk(false);
+      } else if (kind === "lantern") {
+        p.y -= p.v; var al = Math.max(0, Math.min(1, p.y / 140)); ctx.shadowBlur = 0; ctx.globalAlpha = al * (night ? 1 : .9);
+        var g = ctx.createRadialGradient(x, p.y, 0, x, p.y, p.s * 2.6);
+        g.addColorStop(0, night ? "rgba(255,196,90,.6)" : "rgba(255,150,60,.45)"); g.addColorStop(1, "rgba(255,150,60,0)");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, p.y, p.s * 2.6, 0, 6.283); ctx.fill();
+        ctx.fillStyle = night ? "#FFD27A" : "#E8742B"; ctx.beginPath(); ctx.ellipse(x, p.y, p.s * .55, p.s * .7, 0, 0, 6.283); ctx.fill();
+        ctx.globalAlpha = 1;
+        if (p.y < -30) parts[i] = mk(false);
       } else {
-        p.rot += p.vr; ctx.shadowBlur = 0; ctx.fillStyle = p.c;
+        p.y += p.v; p.rot += p.vr; ctx.shadowBlur = 0; ctx.fillStyle = p.c;
         ctx.save(); ctx.translate(x, p.y); ctx.rotate(p.rot); ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+        if (p.y > H + 12) parts[i] = mk(false);
       }
-      if (p.y > H + 12) parts[i] = mk(false);
     });
     raf = requestAnimationFrame(frame);
   }
-  function fxStart() { if (running || !ctx) return; running = true; cv.style.display = "block"; raf = requestAnimationFrame(frame); }
   function fxStop() { running = false; cancelAnimationFrame(raf); if (ctx) ctx.clearRect(0, 0, innerWidth, innerHeight); if (cv) cv.style.display = "none"; }
-  function setupFx(kind) {
-    fxKind = kind;
-    cv = document.createElement("canvas"); cv.className = "fx"; cv.setAttribute("aria-hidden", "true");
-    ctx = cv.getContext && cv.getContext("2d");
-    if (!ctx) return;
-    document.body.appendChild(cv); fxSize();
-    var count = Math.min(kind === "snow" ? 70 : 55, Math.round(innerWidth / 14));
-    for (var i = 0; i < count; i++) parts.push(mk(true));
-    window.addEventListener("resize", fxSize);
-    var noun = kind === "snow" ? "Neige" : "Confettis";
-    var off = false; try { off = localStorage.getItem("fx") === "off"; } catch (e) {}
-    var btn = document.createElement("button"); btn.type = "button"; btn.className = "fxbtn";
-    function paint() { btn.textContent = noun + " : " + (running ? "activée" : "désactivée"); btn.setAttribute("aria-pressed", running ? "true" : "false"); }
-    btn.addEventListener("click", function () {
-      if (running) { fxStop(); try { localStorage.setItem("fx", "off"); } catch (e) {} }
-      else { fxStart(); try { localStorage.removeItem("fx"); } catch (e) {} }
-      paint();
-    });
-    if (!off) fxStart(); else cv.style.display = "none";
-    paint(); document.body.appendChild(btn);
+  function setFx(k) {
+    fxStop(); kind = k || "";
+    if (!kind || reduce || fxOff || !ensureCanvas()) return;
+    var base = kind === "snow" ? 70 : kind === "confetti" ? 55 : 16, div = kind === "lantern" ? 40 : 14;
+    parts = []; for (var i = 0, n = Math.min(base, Math.max(6, Math.round(innerWidth / div))); i < n; i++) parts.push(mk(true));
+    cv.style.display = "block"; running = true; raf = requestAnimationFrame(frame);
   }
 
   // ----- décompte -----
-  var bar = null, parts_ = {};
+  var bar = null;
+  var PLANE = '<path fill="currentColor" d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>';
+  var SCOOTER = '<circle cx="7" cy="18" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="25" cy="18" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 15.5H17L20 9h3.5L22 5M23.5 9L25 14.8M9 15.5l1.5-4.5H16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>';
+  function setVehicle(scooter) {
+    var p = document.getElementById("cd-plane"); if (!p) return;
+    p.innerHTML = scooter ? SCOOTER : PLANE; p.setAttribute("viewBox", scooter ? "0 0 32 24" : "0 0 24 24");
+    p.setAttribute("class", "cd-plane" + (scooter ? " scooter" : ""));
+  }
   function buildBar() {
     bar = document.createElement("div"); bar.className = "cd"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Décompte avant les retrouvailles");
     bar.innerHTML = '<div class="cd-in"><div class="cd-top"><span id="cd-main"></span><span id="cd-pct"></span></div>' +
       '<div class="cd-track" id="cd-track" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div class="cd-fill" id="cd-fill"></div>' +
-      '<svg class="cd-plane" id="cd-plane" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></div>' +
+      '<svg class="cd-plane" id="cd-plane" viewBox="0 0 24 24" aria-hidden="true">' + PLANE + '</svg></div>' +
       '<div class="cd-ends"><span>3 nov</span><span>26 fév</span></div></div>';
     document.body.insertBefore(bar, document.body.firstChild);
   }
@@ -1146,7 +1347,7 @@ if (!preview && now < START) {
     var t = today(), left = dnum(RET) - dnum(t), total = dnum(RET) - dnum(BEG), el = dnum(t) - dnum(BEG);
     var pct = Math.max(0, Math.min(100, Math.round(el / total * 100)));
     if (left < -3) { if (bar) bar.style.display = "none"; return; }
-    if (!bar) buildBar(); bar.style.display = "";
+    if (!bar) { buildBar(); setVehicle(curTheme.indexOf("taiwan") === 0); } bar.style.display = "";
     var main, side;
     if (left > 1) { main = "Retrouvailles dans " + left + " jours"; side = pct + " % du chemin parcouru"; }
     else if (left === 1) { main = "Retrouvailles demain"; side = pct + " % du chemin parcouru"; }
@@ -1160,26 +1361,74 @@ if (!preview && now < START) {
     document.getElementById("cd-track").setAttribute("aria-label", pct + " % du chemin parcouru");
   }
 
+  // ----- application d'un thème -----
+  function loadCjk() {
+    if (document.getElementById("cjk-font")) return;
+    var l = document.createElement("link"); l.id = "cjk-font"; l.rel = "stylesheet";
+    l.href = "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@700&text=" + encodeURIComponent("你好謝夜市") + "&display=swap";
+    document.head.appendChild(l);
+  }
+  function apply() {
+    var id = effective(), root = document.documentElement; curTheme = id;
+    if (id === "classic") root.removeAttribute("data-season"); else root.setAttribute("data-season", id);
+    root.classList.toggle("noanim", fxOff || reduce);
+    var lab = document.querySelector(".season"), txt = label(id, t0);
+    if (!txt) { if (lab) lab.parentNode.removeChild(lab); }
+    else {
+      if (!lab) { lab = document.createElement("p"); var h1 = document.querySelector("main h1"); if (h1) h1.parentNode.insertBefore(lab, h1); }
+      lab.className = "season" + (greeting(id, t0) ? " big" : ""); lab.textContent = txt;
+    }
+    if (id === "classic") { if (garland) { garland.parentNode.removeChild(garland); garland = null; } }
+    else {
+      if (!garland) {
+        garland = document.createElementNS(NS, "svg"); garland.setAttribute("class", "garland"); garland.setAttribute("aria-hidden", "true");
+        garland.setAttribute("preserveAspectRatio", "xMinYMin slice"); document.body.insertBefore(garland, document.body.firstChild);
+      }
+      drawGarland(id);
+    }
+    var tc = document.querySelector('meta[name="theme-color"]');
+    if (!tc) { tc = document.createElement("meta"); tc.name = "theme-color"; document.head.appendChild(tc); }
+    tc.content = BG[id];
+    setVehicle(id.indexOf("taiwan") === 0);
+    if (id.indexOf("taiwan") === 0) loadCjk();
+    setFx(FX[id]);
+  }
+
+  // ----- sélecteur de thème (seulement ceux déjà débloqués) -----
+  function buildPicker(avail) {
+    var btn = document.createElement("button"); btn.type = "button"; btn.className = "fxbtn"; btn.textContent = "Thème"; btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-haspopup", "true");
+    var menu = document.createElement("div"); menu.className = "thmenu"; menu.hidden = true; menu.setAttribute("role", "group"); menu.setAttribute("aria-label", "Choix du thème");
+    var fs = document.createElement("fieldset"), lg = document.createElement("legend"); lg.textContent = "Thème"; fs.appendChild(lg);
+    var opts = [{id: "auto", name: "Automatique (selon la date)"}].concat(avail);
+    var current = (pref !== "auto" && avail.some(function (a) { return a.id === pref; })) ? pref : "auto";
+    opts.forEach(function (o) {
+      var l = document.createElement("label"), r = document.createElement("input");
+      r.type = "radio"; r.name = "theme"; r.value = o.id; r.checked = o.id === current;
+      r.addEventListener("change", function () { pref = o.id; try { localStorage.setItem("theme", pref); } catch (e) {} apply(); });
+      l.appendChild(r); l.appendChild(document.createTextNode(o.name)); fs.appendChild(l);
+    });
+    menu.appendChild(fs);
+    if (!reduce) {
+      menu.appendChild(document.createElement("hr"));
+      var l2 = document.createElement("label"), c = document.createElement("input"); c.type = "checkbox"; c.checked = !fxOff;
+      c.addEventListener("change", function () { fxOff = !c.checked; try { if (fxOff) localStorage.setItem("fx", "off"); else localStorage.removeItem("fx"); } catch (e) {} apply(); });
+      l2.appendChild(c); l2.appendChild(document.createTextNode("Animations")); menu.appendChild(l2);
+    }
+    function close() { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); }
+    btn.addEventListener("click", function (e) { e.stopPropagation(); menu.hidden = !menu.hidden; btn.setAttribute("aria-expanded", menu.hidden ? "false" : "true"); });
+    document.addEventListener("click", function (e) { if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) close(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) { close(); btn.focus(); } });
+    document.body.appendChild(menu); document.body.appendChild(btn);
+  }
+
   // ----- mise en route -----
-  var t0 = today(), s = season(t0);
   updateBar();
   setInterval(updateBar, 60000);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) updateBar(); });
-  if (s) {
-    document.documentElement.setAttribute("data-season", s);
-    var dd = t0.getDate(), big = (s === "xmas" && (dd === 24 || dd === 25)) || (s === "newyear" && dd === 1);
-    var lab = document.createElement("p"); lab.className = "season" + (big ? " big" : ""); lab.textContent = label(t0, s);
-    var tc = document.querySelector('meta[name="theme-color"]');
-    if (!tc) { tc = document.createElement("meta"); tc.name = "theme-color"; document.head.appendChild(tc); }
-    tc.content = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() || (s === "xmas" ? "#A3162A" : "#14203F");
-    var h1 = document.querySelector("main h1"); if (h1) h1.parentNode.insertBefore(lab, h1);
-    garland = document.createElementNS(NS, "svg"); garland.setAttribute("class", "garland"); garland.setAttribute("aria-hidden", "true");
-    garland.setAttribute("preserveAspectRatio", "xMinYMin slice");
-    document.body.insertBefore(garland, document.body.firstChild);
-    drawGarland(s);
-    var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { drawGarland(s); }, 150); });
-    if (!reduce) setupFx(s === "xmas" ? "snow" : "confetti");
-  }
+  apply();
+  var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { if (garland) drawGarland(curTheme); }, 150); });
+  var avail = THEMES.filter(function (th) { return unlocked(th, t0); });
+  if (avail.length > 1) buildPicker(avail);
 })();
 </script>
 </body>
